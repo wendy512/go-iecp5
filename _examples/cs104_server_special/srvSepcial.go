@@ -62,4 +62,7 @@ func (sf *mysrv) ResetProcessHandler(asdu.Connect, *asdu.ASDU, asdu.QualifierOfR
 	return nil
 }
 func (sf *mysrv) DelayAcquisitionHandler(asdu.Connect, *asdu.ASDU, uint16) error { return nil }
-func (sf *mysrv) ASDUHandler(asdu.Connect, *asdu.ASDU) error                     { return nil }
+func (sf *mysrv) TestCommandHandler(c asdu.Connect, asduPack *asdu.ASDU) error {
+	return asduPack.SendReplyMirror(c, asdu.ActivationCon)
+}
+func (sf *mysrv) ASDUHandler(asdu.Connect, *asdu.ASDU) error { return nil }
