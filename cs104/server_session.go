@@ -482,7 +482,7 @@ func (sf *SrvSession) serverHandler(asduPack *asdu.ASDU) error {
 		if ioa != asdu.InfoObjAddrIrrelevant {
 			return asduPack.SendReplyMirror(sf, asdu.UnknownIOA)
 		}
-		return asduPack.SendReplyMirror(sf, asdu.ActivationCon)
+		return sf.handler.TestCommandHandler(sf, asduPack)
 
 	case asdu.C_RP_NA_1: // ResetProcessCmd
 		if asduPack.Identifier.Coa.Cause != asdu.Activation {

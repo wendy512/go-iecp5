@@ -18,6 +18,7 @@ type ServerHandlerInterface interface {
 	ClockSyncHandler(asdu.Connect, *asdu.ASDU, time.Time) error
 	ResetProcessHandler(asdu.Connect, *asdu.ASDU, asdu.QualifierOfResetProcessCmd) error
 	DelayAcquisitionHandler(asdu.Connect, *asdu.ASDU, uint16) error
+	TestCommandHandler(asdu.Connect, *asdu.ASDU) error
 	ASDUHandler(asdu.Connect, *asdu.ASDU) error
 }
 
